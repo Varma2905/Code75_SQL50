@@ -1,16 +1,11 @@
 # Definition for a binary tree node.
-# class TreeNode(object):
+# class TreeNode:
 #     def __init__(self, val=0, left=None, right=None):
 #         self.val = val
 #         self.left = left
 #         self.right = right
-class Solution(object):
-    def leafSimilar(self, root1, root2):
-        """
-        :type root1: Optional[TreeNode]
-        :type root2: Optional[TreeNode]
-        :rtype: bool
-        """
+class Solution:
+    def leafSimilar(self, root1: TreeNode | None, root2: TreeNode | None) -> bool:
 
         def getleaves(root):
             leaves=[]
@@ -21,7 +16,6 @@ class Solution(object):
                 if node.left is None and node.right is None:
                     leaves.append(node.val)
                     return
-                
                 dfs(node.left)
                 dfs(node.right)
 
@@ -29,5 +23,4 @@ class Solution(object):
             return leaves
         
         return getleaves(root1)==getleaves(root2)
-
         
